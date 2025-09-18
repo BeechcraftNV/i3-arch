@@ -1,0 +1,13 @@
+Notes on how I want my i3 workspaces to open
+WS WS-name app in WS
+
+WS1 terminal emulator, /usr/bin/wezterm
+WS2 browser /usr/bin/brave
+ws3 VSC /usr/bin/code-insiders
+ws4 files /usr/bin/nautilus
+ws5 media /usr/bin/spotify
+ws6
+ws7
+ws8
+ws9
+ws10 AI /usr/bin/brave (open chatgpt in tab)

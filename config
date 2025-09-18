@@ -1,0 +1,335 @@
+# ===== Minimal i3 for GNOME+i3 (Arch) =====
+set $mod Mod4
+font pango:DejaVu Sans Mono 12
+
+# ----------------------------
+# Launchers & Terminal
+# ----------------------------
+bindsym $mod+d exec --no-startup-id rofi -show drun
+bindsym $mod+Return exec --no-startup-id sh -c 'command -v wezterm >/dev/null && wezterm || command -v kitty >/dev/null && kitty || gnome-terminal'
+
+# ----------------------------
+# Core navigation (vim-style)
+# ----------------------------
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+# ----------------------------
+# Window Layout & Tiling Controls
+# ----------------------------
+# Split controls
+bindsym $mod+v split h    # horizontal split (vertical line)
+bindsym $mod+s split v    # vertical split (horizontal line)
+
+# Layout modes
+bindsym $mod+w layout tabbed
+bindsym $mod+t layout stacking  
+bindsym $mod+Shift+w layout toggle split
+
+# Fullscreen and floating
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+
+# ----------------------------
+# Resize Mode
+# ----------------------------
+mode "resize" {
+    bindsym h resize shrink width 10 px or 10 ppt
+    bindsym j resize grow height 10 px or 10 ppt
+    bindsym k resize shrink height 10 px or 10 ppt
+    bindsym l resize grow width 10 px or 10 ppt
+    
+    # Arrow keys for those who prefer them
+    bindsym Left resize shrink width 10 px or 10 ppt
+    bindsym Down resize grow height 10 px or 10 ppt
+    bindsym Up resize shrink height 10 px or 10 ppt
+    bindsym Right resize grow width 10 px or 10 ppt
+    
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# ----------------------------
+# Container Management
+# ----------------------------
+# Parent/child focus
+bindsym $mod+a focus parent
+bindsym $mod+Shift+a focus child
+
+# Move containers between outputs/monitors
+bindsym $mod+Ctrl+h move container to output left
+bindsym $mod+Ctrl+j move container to output down
+bindsym $mod+Ctrl+k move container to output up
+bindsym $mod+Ctrl+l move container to output right
+
+# ----------------------------
+# Workspace Navigation Enhancement
+# ----------------------------
+# Next/prev workspace navigation
+bindsym $mod+Tab workspace next
+bindsym $mod+Shift+Tab workspace prev
+bindsym $mod+Prior workspace prev  # Page Up
+bindsym $mod+Next workspace next   # Page Down
+
+# Back and forth workspace switching
+bindsym $mod+b workspace back_and_forth
+bindsym $mod+Shift+b move container to workspace back_and_forth
+
+# ----------------------------
+# Workspaces
+# ----------------------------
+set $ws1  "1 terminal"
+set $ws2  "2 Browser"
+set $ws3  "3 VSC"
+set $ws4  "4 Files"
+set $ws5  "5 Media"
+set $ws6  "6"
+set $ws7  "7"
+set $ws8  "8"
+set $ws9  "9 MSC"
+set $ws10 "10 AI"
+
+# ===============================================================================
+# Call i3-session-restore after a short delay to allow GNOME to start first
+# This restores your workspace layout and running applications
+# Make sure to have ~/.config/i3/scripts/i3-session-restore.sh set up properly
+# ===============================================================================
+
+exec --no-startup-id ~/.config/i3/scripts/i3-session-restore.sh
+
+# ----------------------------
+# Switch / move
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+# Move to workspace and follow
+bindsym $mod+Ctrl+1 move container to workspace number $ws1; workspace number $ws1
+bindsym $mod+Ctrl+2 move container to workspace number $ws2; workspace number $ws2
+bindsym $mod+Ctrl+3 move container to workspace number $ws3; workspace number $ws3
+bindsym $mod+Ctrl+4 move container to workspace number $ws4; workspace number $ws4
+bindsym $mod+Ctrl+5 move container to workspace number $ws5; workspace number $ws5
+bindsym $mod+Ctrl+6 move container to workspace number $ws6; workspace number $ws6
+bindsym $mod+Ctrl+7 move container to workspace number $ws7; workspace number $ws7
+bindsym $mod+Ctrl+8 move container to workspace number $ws8; workspace number $ws8
+bindsym $mod+Ctrl+9 move container to workspace number $ws9; workspace number $ws9
+bindsym $mod+Ctrl+0 move container to workspace number $ws10; workspace number $ws10
+
+# ----------------------------
+# Monitors (your typical mapping)
+# ----------------------------
+set $left  HDMI-1
+set $right HDMI-2
+workspace $ws1  output $left
+workspace $ws3  output $left
+workspace $ws5  output $left
+workspace $ws7  output $left
+workspace $ws9  output $left
+workspace $ws2  output $right
+workspace $ws4  output $right
+workspace $ws6  output $right
+workspace $ws8  output $right
+workspace $ws10 output $right
+
+# ----------------------------
+# App assignments
+# ----------------------------
+# Terminals → ws1
+assign [class="org.wezfurlong.wezterm"] → $ws1
+assign [class="Alacritty"]              → $ws1
+assign [class="kitty"]                  → $ws1
+assign [class="org.gnome.Terminal"]     → $ws1
+
+# Browsers → ws2
+assign [class="Brave-browser"] → $ws2
+assign [class="brave-browser"] → $ws2
+assign [class="Google-chrome"] → $ws2
+assign [class="Chromium"]      → $ws2
+assign [class="firefox"]       → $ws2
+assign [class="Firefox"]       → $ws2
+
+# AI chat tools → ws10 (title match)
+assign [title=".*(ChatGPT|Claude|Gemini|Perplexity).*"] → $ws10
+
+# GNOME apps → logical workspaces
+assign [class="org.gnome.Nautilus"]       → $ws4   # File manager
+assign [class="Org.gnome.Nautilus"]       → $ws4   # alt class
+assign [class="Org.gnome.ArchiveManager"] → $ws4   # Archive Manager
+assign [class="Org.gnome.DiskUtility"]    → $ws4   # Disks
+assign [class="org.gnome.Evince"]         → $ws5   # PDF
+assign [class="org.gnome.eog"]            → $ws5   # Images
+assign [class="org.gnome.Totem"]          → $ws5   # Video
+
+# Float common control panels (don't tile awkwardly)
+for_window [class="Pavucontrol"] floating enable, move position center
+for_window [class="Nm-connection-editor"] floating enable, move position center
+for_window [class="Blueman-manager"] floating enable, move position center
+for_window [class="Gnome-system-monitor"] floating enable, move position center
+for_window [class="Gnome-disks"] floating enable, move position center
+for_window [class="Org.gnome.ArchiveManager"] floating enable
+
+# ----------------------------
+# Window Rules for Better Tiling
+# ----------------------------
+# Prevent certain windows from stealing focus
+no_focus [class="Steam" title="^Friends$"]
+no_focus [class="Steam" title="^Steam - News"]
+no_focus [window_role="pop-up"]
+
+# Smart borders (remove borders when only one window)
+smart_borders on
+smart_gaps on
+
+# Default border style
+default_border pixel 2
+default_floating_border pixel 2
+
+# Hide borders when fullscreen
+hide_edge_borders smart
+
+# ----------------------------
+# Scratchpad
+# ----------------------------
+# Make the currently focused window a scratchpad
+bindsym $mod+Shift+minus move scratchpad
+
+# Show the first scratchpad window
+bindsym $mod+minus scratchpad show
+
+# ----------------------------
+# Autostart: tray + auth + session
+# ----------------------------
+exec --no-startup-id systemctl --user import-environment DISPLAY XAUTHORITY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+exec --no-startup-id systemctl --user restart nm-applet.service blueman-applet.service xfce-polkit.service
+exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=secrets,ssh
+
+# ----------------------------
+# System Tools (conflict-safe: $mod+Ctrl+key)
+# ----------------------------
+bindsym $mod+Ctrl+n exec --no-startup-id nm-connection-editor   # Network
+bindsym $mod+Ctrl+a exec --no-startup-id pavucontrol            # Audio
+bindsym $mod+Ctrl+b exec --no-startup-id blueman-manager        # Bluetooth
+bindsym $mod+Ctrl+p exec --no-startup-id system-config-printer  # Printers
+bindsym $mod+Ctrl+d exec --no-startup-id gnome-disks            # Disks
+bindsym $mod+Ctrl+s exec --no-startup-id gnome-system-monitor   # System monitor
+bindsym $mod+e      exec --no-startup-id nautilus --new-window  # Files
+
+bindsym $mod+comma exec --no-startup-id env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
+
+# ----------------------------
+# Volume / Mic / Brightness
+# ----------------------------
+set $refresh_i3status killall -SIGUSR1 i3status
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5% && $refresh_i3status
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5% && $refresh_i3status
+bindsym XF86AudioMute        exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
+bindsym XF86AudioMicMute     exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
+bindsym XF86MonBrightnessUp   exec --no-startup-id brightnessctl set +5%
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%-
+
+# ----------------------------
+# Housekeeping & bar
+# ----------------------------
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+
+bar {
+    position top
+    tray_output primary
+    status_command i3status
+}
+
+# ----------------------------
+# Screenshots (GNOME Screenshot only)
+# ----------------------------
+#bindsym Print            exec --no-startup-id gnome-screenshot -i
+#bindsym Shift+Print      exec --no-startup-id gnome-screenshot -a -c
+#bindsym Ctrl+Print       exec --no-startup-id gnome-screenshot -w -c
+#bindsym $mod+Print       exec --no-startup-id gnome-screenshot -c
+#bindsym $mod+Shift+Print exec --no-startup-id gnome-screenshot -a -c -d 3
+
+# i3 Screenshot Configuration Section
+# Add this to your ~/.config/i3/config file
+
+# Screenshot script path
+set $screenshot ~/.config/i3/scripts/screenshot.sh
+
+# Screenshot bindings - Save to file
+bindsym Print exec --no-startup-id $screenshot full
+bindsym $mod+Print exec --no-startup-id $screenshot window
+bindsym Shift+Print exec --no-startup-id $screenshot select
+
+# Screenshot bindings - Copy to clipboard
+bindsym Ctrl+Print exec --no-startup-id $screenshot full-clip
+bindsym Ctrl+$mod+Print exec --no-startup-id $screenshot window-clip
+bindsym Ctrl+Shift+Print exec --no-startup-id $screenshot select-clip
+
+# Screenshot bindings - Save and copy both
+bindsym $mod+Shift+Print exec --no-startup-id $screenshot full-both
+
+# Alternative bindings using different keys (optional)
+
+bindsym $mod+p mode "screenshot"
+ mode "screenshot" {
+     # Base keys = clipboard
+     bindsym f exec --no-startup-id $screenshot full-clip, mode "default"
+     bindsym w exec --no-startup-id $screenshot window-clip, mode "default"
+     bindsym s exec --no-startup-id $screenshot select-clip, mode "default"
+     # Shift keys = save to file
+     bindsym Shift+f exec --no-startup-id $screenshot full, mode "default"
+     bindsym Shift+w exec --no-startup-id $screenshot window, mode "default"
+     bindsym Shift+s exec --no-startup-id $screenshot select, mode "default"
+    
+     # Return to default mode
+     bindsym Return mode "default"
+     bindsym Escape mode "default"
+     bindsym $mod+s mode "default"
+ }
+
+for_window [class="Gnome-screenshot"] floating enable, move position center
+for_window [class="gnome-screenshot"] floating enable, move position center
+
+# ----------------------------
+# Session utilities
+# ----------------------------
+bindsym $mod+Shift+q kill
+
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'System Action' -B 'Logout' 'i3-msg exit' -B 'Shutdown' 'systemctl poweroff' -B 'Reboot' 'systemctl reboot' -B 'Suspend' 'systemctl suspend'"
+
+# Lock screen (moved to avoid conflict with move container → output right)
+bindsym $mod+Ctrl+Alt+l exec --no-startup-id sh -c 'command -v i3lock >/dev/null && i3lock || gnome-screensaver-command -l'
+
+bindsym $mod+Ctrl+u exec --no-startup-id sh -c 'notify-send -t 4000 "User services" "$(systemctl --user --type=service --no-legend | grep -E \"xfce-polkit|nm-applet|blueman\" | sed -E \"s/ +/ /g\" | cut -d\" \" -f1-4)"'
+
+# --- Screenshot Section ---
+# Uses ~/.config/i3/scripts/screenshot.sh for all screenshot actions.
+# Print = save, Ctrl+Print = copy, $mod+Print = window, Shift+Print = select, etc.
+# $mod+p enters screenshot mode for advanced options.
